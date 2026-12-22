@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #f6f7f9; }
+nav { display: flex; gap: 16px; align-items: center; padding: 12px 24px; background: #1f3a5f; color: #fff; }
+nav a { color: #cdd8e6; text-decoration: none; }
+nav a.active { color: #fff; font-weight: 600; }
+main { max-width: 960px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 22px; }
+h2 { font-size: 17px; margin-top: 28px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #e3e6ea; text-align: left; }
+th { background: #eef1f5; }
+form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+select, input, button { font: inherit; padding: 6px 8px; }
+button { background: #1f3a5f; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+button:disabled { background: #a7b1bd; cursor: not-allowed; }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; }
+.card { background: #fff; border: 1px solid #e3e6ea; border-radius: 6px; padding: 12px 16px; min-width: 120px; }
+.card .label { font-size: 13px; color: #666; }
+.card .num { font-size: 28px; font-weight: 700; }
+.alerts { padding: 0; list-style: none; }
+.alerts li { background: #fff; border-left: 4px solid #e0a800; padding: 8px 12px; margin-bottom: 6px; }
+.conflicts { color: #b00020; }
+.error { color: #b00020; }
+.ok { color: #1b7a3a; }
+.muted { color: #888; }
+tr.low td { color: #b00020; background: #fdecee; }
+input.qty { width: 70px; margin-right: 6px; }
+button.secondary { background: #e3e6ea; color: #222; }
+.backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal { background: #fff; border-radius: 8px; padding: 20px; width: 460px; max-width: 92vw; }
+.modal h2 { margin-top: 0; }
+.modal .line { display: flex; gap: 6px; margin-bottom: 8px; }
+.modal .line select { flex: 1; }
+.modal .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.park-actions { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+.yard { display: flex; flex-direction: column; gap: 10px; }
+.zone { display: flex; gap: 6px; align-items: stretch; }
+.exit { writing-mode: vertical-rl; background: #1b7a3a; color: #fff; padding: 6px 4px; border-radius: 4px; font-size: 12px; }
+.zone-name { width: 24px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.slot { width: 110px; min-height: 64px; background: #fff; border: 2px solid #9fb3c8; border-radius: 6px; padding: 4px 6px; font-size: 13px; }
+.slot .order { font-size: 11px; color: #888; }
+.slot .plate { font-weight: 600; }
+.slot .status { font-size: 12px; color: #555; }
+.slot.empty { background: #f0f0f0; border: 2px dashed #bbb; }
+.slot.repair { background: #ffe8cc; border-color: #f08c00; }
+.slot.changed { outline: 3px solid #1d4ed8; outline-offset: 1px; background: #e7efff; }
+/* ── 대시보드 ── */
+.dash { --bar: #2b5fbf; --warn: #e67e22; --btn: #1e6b4f; }
+.dash-card { background: #f5f1e8; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+.dash-card h2 { margin: 0 0 14px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.kpis .dash-card { margin-bottom: 0; }
+.kpi-title { font-size: 13px; color: #6b6458; }
+.kpi-num { font-size: 32px; font-weight: 700; margin-top: 4px; }
+.kpi-num small { font-size: 12px; font-weight: 400; color: #6b6458; margin-left: 8px; }
+.kpi-num.warn { color: var(--warn); }
+.vbars { display: flex; gap: 14px; align-items: flex-start; overflow-x: auto; padding-top: 18px; }
+.vbar { display: flex; flex-direction: column; align-items: center; min-width: 48px; }
+.vbar-track { position: relative; width: 32px; height: 160px; flex: 0 0 160px; display: flex; align-items: flex-end; }
+.vbar-fill { position: relative; width: 100%; background: var(--bar); border-radius: 4px 4px 0 0; min-height: 1px; }
+.vbar-fill.warn { background: var(--warn); }
+.vbar-val { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 12px; }
+.vbar-safety { position: absolute; left: -6px; right: -6px; border-top: 2px dashed #555; }
+.vbar-label { height: 32px; margin-top: 6px; font-size: 12px; line-height: 16px; text-align: center; width: 64px; word-break: keep-all; overflow: hidden; }
+.hbar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.hbar-label { width: 70px; font-size: 13px; }
+.hbar-track { flex: 1; height: 18px; background: #e8e2d4; border-radius: 4px; overflow: hidden; }
+.hbar-fill { height: 100%; background: var(--bar); }
+.hbar-val { width: 32px; text-align: right; font-size: 13px; }
+.action-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e3dccb; }
+.action-row:last-child { border-bottom: 0; }
+.dash-btn { background: var(--btn); white-space: nowrap; }
+.dash-sub { font-size: 14px; margin: 18px 0 8px; color: #4a443a; }
+.ratio { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: #e8e2d4; }
+.ratio-seg.assigned, .ratio-dot.assigned { background: var(--bar); }
+.ratio-seg.idle, .ratio-dot.idle { background: var(--warn); }
+.ratio-seg.off, .ratio-dot.off { background: #a8a8a8; }
+.ratio-legend { display: flex; gap: 16px; margin-top: 6px; font-size: 13px; }
+.ratio-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; }
+.dash-table { background: transparent; }
+.dash-table th { background: #ebe5d7; }
+.dash-table td, .dash-table th { border-bottom-color: #e3dccb; vertical-align: top; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: #fff; color: #222; border: 1px solid var(--warn); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+.chip:hover { background: var(--warn); color: #fff; }
+.vm { margin-left: 5px; font-size: 11px; font-weight: 400; color: #999; }
+.dash-note { font-size: 12px; color: #8a8273; margin-top: 8px; }
